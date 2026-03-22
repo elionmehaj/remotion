@@ -1,18 +1,19 @@
-import { loadFont } from "@remotion/google-fonts/BreeSerif";
 import { Audio } from "@remotion/media";
 import { AbsoluteFill, Sequence, staticFile, useVideoConfig } from "remotion";
 import { z } from "zod";
-import { FPS, INTRO_DURATION } from "../lib/constants";
+import { FPS } from "../lib/constants";
 import { TimelineSchema } from "../lib/types";
 import { calculateFrameTiming, getAudioPath } from "../lib/utils";
-import { Background } from "./Background";
+import { Intro } from "./Intro";
+import { TerminalLeak } from "./TerminalLeak";
+import { KosovoPulse } from "./KosovoPulse";
+import { DataCorruption } from "./DataCorruption";
 import Subtitle from "./Subtitle";
-
 export const aiVideoSchema = z.object({
   timeline: TimelineSchema.nullable(),
 });
 
-const { fontFamily } = loadFont();
+// unused font
 
 export const AIVideo: React.FC<z.infer<typeof aiVideoSchema>> = ({
   timeline,
@@ -24,54 +25,22 @@ export const AIVideo: React.FC<z.infer<typeof aiVideoSchema>> = ({
   const { id } = useVideoConfig();
 
   return (
-    <AbsoluteFill style={{ backgroundColor: "white" }}>
-      <Sequence durationInFrames={INTRO_DURATION}>
-        <AbsoluteFill
-          style={{
-            justifyContent: "center",
-            alignItems: "center",
-            textAlign: "center",
-            display: "flex",
-            zIndex: 10,
-          }}
-        >
-          <div
-            style={{
-              fontSize: 120,
-              lineHeight: "122px",
-              width: "87%",
-              color: "black",
-              fontFamily,
-              textTransform: "uppercase",
-              backgroundColor: "yellow",
-              paddingTop: 20,
-              paddingBottom: 20,
-              border: "10px solid black",
-            }}
-          >
-            {timeline.shortTitle}
-          </div>
-        </AbsoluteFill>
+    <AbsoluteFill className="bg-slate-950">
+      <Sequence durationInFrames={165}>
+        <Intro />
       </Sequence>
 
-      {timeline.elements.map((element, index) => {
-        const { startFrame, duration } = calculateFrameTiming(
-          element.startMs,
-          element.endMs,
-          { includeIntro: index === 0 },
-        );
+      <Sequence from={150} durationInFrames={315} premountFor={3 * FPS}>
+        <TerminalLeak />
+      </Sequence>
 
-        return (
-          <Sequence
-            key={`element-${index}`}
-            from={startFrame}
-            durationInFrames={duration}
-            premountFor={3 * FPS}
-          >
-            <Background project={id} item={element} />
-          </Sequence>
-        );
-      })}
+      <Sequence from={450} durationInFrames={465} premountFor={3 * FPS}>
+        <KosovoPulse />
+      </Sequence>
+
+      <Sequence from={900} durationInFrames={600} premountFor={3 * FPS}>
+        <DataCorruption />
+      </Sequence>
 
       {timeline.text.map((element, index) => {
         const { startFrame, duration } = calculateFrameTiming(

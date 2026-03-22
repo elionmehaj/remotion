@@ -1,7 +1,7 @@
 import "./index.css";
 import { Composition, getStaticFiles } from "remotion";
 import { AIVideo, aiVideoSchema } from "./components/AIVideo";
-import { FPS, INTRO_DURATION } from "./lib/constants";
+import { FPS, VIDEO_DURATION } from "./lib/constants";
 import { getTimelinePath, loadTimelineFromFile } from "./lib/utils";
 
 export const RemotionRoot: React.FC = () => {
@@ -24,12 +24,12 @@ export const RemotionRoot: React.FC = () => {
             timeline: null,
           }}
           calculateMetadata={async ({ props }) => {
-            const { lengthFrames, timeline } = await loadTimelineFromFile(
+            const { timeline } = await loadTimelineFromFile(
               getTimelinePath(storyName),
             );
 
             return {
-              durationInFrames: lengthFrames + INTRO_DURATION,
+              durationInFrames: VIDEO_DURATION,
               props: {
                 ...props,
                 timeline,

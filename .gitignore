@@ -1,7 +1,30 @@
+# Dependencies
 node_modules
-dist
-.DS_Store
-.env
+.pnp
+.pnp.js
 
-# Ignore the output video from Git but not videos you import into src/.
+# Remotion & Build Outputs
+dist
 out
+build
+.remotion
+*.mp4
+*.wav
+*.mp3
+
+# Environment & Secrets (CRITICAL)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# AI Agents & IDE Cache
+.agents/
+.claude/
+.anthropic/
+.antigravity/
+
+# System Files
+.DS_Store
+Thumbs.db
